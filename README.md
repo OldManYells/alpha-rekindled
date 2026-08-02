@@ -1,14 +1,133 @@
 # Alpha Rekindled
 
-Alpha Rekindled is my personal SP (i don't forsee atm any MP development) modded
+Alpha Rekindled is my personal SP (i don't forsee atm any MP release*) modded
 alpha 1.1.2_01 client.
+
+## Features
+
+Feature list from Alpha Rekindled and its bundled Alpha QoL baseline.
+
+### Gameplay & Items
+
+- **Fix:** Improved mob wandering, pursuit, jumping, and melee reach.
+- **Feat:** Golden tools gain special harvesting("Silk Touch"): hoes extract seeds when tiling soil, shovels find flint when digging gravel, pickaxes preserve the mined block, and axes fell the entire tree trunk.
+- **Feat:** Quiver stores up to 512 arrows. Recipe: 8 leather surrounding 1 arrow.
+- **Tweak:** Food heals gradually, cannot be eaten at full health, and stack up to 4.
+- **Tweak:** Wooden doors, iron doors, and signs stack up to 16.
+- **Tweak:** Tools and armor have double durability and correct harvesting strengths.
+- **Tweak:** Furnaces drop their contents and return buckets used as lava fuel.
+- **Tweak:** Saddled pigs drop their saddle when killed.
+- **Tweak:** Cacti no longer destroy dropped cactus items.
+- **Feat:** Farmland above fences cannot be trampled (backported from beta -- may change to requiring leather boots instead).
+- **Fix:** Chicken and stair collision/bounding boxes are corrected.
+
+### Inventory & Controls
+
+- **Feat:** Modern Shift-click transfers for inventories, chests, crafting, and furnaces.
+- **Feat:** Hold Shift+left-click and sweep across slots for rapid transfers or armor equipping.
+- **Feat:** Press `1`–`9` over an item to move or swap it with that hotbar slot.
+- **Feat:** Middle-click the player inventory or a chest to sort.
+- **Feat:** Right-click hotbar armor to equip or swap it; Shift-click inventory armor to equip it.
+- **Tweak:** Closing a crafting screen returns leftover ingredients to the inventory.
+- **Fix:** The 2×2 crafting grid can no longer be used as persistent storage.
+- **Tweak:** Items of the same type can be swapped normally.
+- **Fix:** Furnace output slots reject manually placed items.
+- **Feat:** Item tooltips show names, durability, damage, and quiver capacity.
+- **Feat:** Shift+right-click a sign with an empty hand to edit it.
+
+### Building & World
+
+- **Tweak:** Fences improved placement/rendering allowing, side placement, solid-block connections, and torch support.
+- **Tweak:** Stairs support all directions and upside-down placement.
+- **Fix:** Stair drops themselves and not cobblestone.
+- **Tweak:** Slabs support top/bottom placement and are still mergeable; double slabs drop both halves.
+- **Fix:** Pressure plates, bookshelves, furnaces, chests, and double chests also place (orietation) or drop correctly.
+- **Fix:** Doors no longer allow clicks through their upper half.
+- **Fix:** Torch placement works correctly around snow and ledges.
+- **Fix:** Block interaction no longer accidentally places liquids.
+- **Fix:** Leaf decay works correctly.
+- **Feat:** Dropped items fall through leaves to the ground.
+- **Tweak:** Snow follows a 40-day cycle: 20 snowy days, then 20 clear days.
+- **Tweak:** Clay is 10% more common.
+- **Fix:** Ore distribution, cave seams, slime chunks, and mob spawning are no longer directionally biased (no more positive (x,z) quadrant bias).
+- **Fix:** Placing signs on cacti no longer crashes the game.
+- **Fix:** Removed Herobrine.
+
+### Interface & HUD
+
+- **Feat:** Optional HUD coordinates and expanded F3 data: position, facing, seed, and day.
+- **Feat:** FOV, GUI scale, V-Sync, fullscreen, FPS limit, snow style, and version-overlay settings.
+- **Feat:** `F1` toggles the HUD; `F2` takes screenshots.
+- **Feat:** Added a front-facing third-person camera through `F5` cycling.
+- **Tweak:** Singleplayer text chat is available.
+- **Tweak:** Modern and slim player skins are supported.
+- **Feat:** Main menu adds Quit and animated custom mod branding.
+- **Tweak:** Removed the play demo button.
+- **Fix:** Correct mob models appear inside spawners.
+- **Fix:** Corrected stair inventory rendering, overlapping inventory blocks while dragging.
+- **Fix:** Blocks underside proper lighting, and item/mob shadows.
+- **Tweak:** Music plays more often.
+- **Fix:** Delayed footsteps (accumulated when crouching or going down stairs) no longer play all at once.
+
+### Technical
+
+- **Tweak:** Expanded the block-ID limit to 256.
+- **Fix:** Removed area-dependent stuttering (the "void" bug).
+- **Tweak:** Throttled background chunk updates.
+- **Fix:** Improved UI input responsiveness and fixed stuck movement keys.
+- **Fix:** Prevented world-data resets, session-lock failures, and recursive chunk-generation crashes.
+- **Fix:** Instantly broken blocks no longer trigger after leaving the pause menu.
+- **Tweak:** Replaced legacy math lookup tables with faster native calculations.
+- **Tweak:** Inventory, chest, armor, and sign actions retain Alpha's multiplayer synchronization.
 
 ## Changelog
 
-- All baseline changes from [Alpha QoL v1.9.1](https://github.com/Anomalous55/Alpha-QoL#features)
+### Rekindled 1.1
+
+- Feat: Silk Touch (Hoes drop seeds when tilling, shovels drop flint when digging gravel, pickaxe drops the block, axe cuts all tree logs -- uses only 1 durability making it a viable option for tree farming/use of gold)
+- Tweak: Try to return items from crafting grids back to player inventory instead of dropping them on the floor when closed.
+- Feat: Item Entities now fall through leaf blocks
+- Fix: Proper mob model not rendering inside mobspawner
+- Fix: Items cannot be stored in the 2x2 player grid
+- Fix: Natural passive-mob meandering with explicit walk/look/rest tasks, modern collision-box-aware hostile melee reach, stuck-route recovery, independent pursuit movement and player-facing, partial-block-aware waypoints, validated jumps, and fence avoidance
+- Tweak: Changed in-game version string to `Alpha Rekindled v1.1`
+- Feat: Added optional `Pos: X, Y, Z` HUD overlay, togglable in settings
+- Tweak: Remove of the unused tutorial/demo main-menu button
+- Fix: Inventory blocks overlapping when dragging items
+- Fix: Inventory rendering of stair blocks in inventory
+- Fix: Removed Alpha's area-dependent "stuttering zone" bug by preventing distant generation and lighting lookups from colliding with active chunks in the fixed-size singleplayer chunk cache.
+- Feat: Press `1`–`9` while hovering an item in an inventory or container to move or swap it with the corresponding hotbar slot, with restricted-slot rules preserved.
+- Feat: Right-click with an armor item selected in the hotbar to equip or swap it; Shift+left-click armor in the player inventory to equip it when its armor slot is empty.
+- Feat: Middle-click the player main inventory or an open chest to sort only the clicked inventory using equipment tier, item category, internal ID, and metadata order. Compatible partial stacks merge; hotbar, armor, crafting, and processing slots are excluded.
+- Feat: Added mod Branding to title screen
+- Feat: Hold Shift and left mouse while sweeping across inventory slots to perform one normal Shift-click per newly hovered item, enabling for example, rapid chest transfers and armor equipping.
+- Feat: Shift+right-click a sign with an empty hand to edit.
+
+
+### Rekindled 1.0
+
+- Tweak: Increase max number of supported blocks to 256
+- Fix: Prevent player from placing items in furnace output slot
+- Added: Usable Quiver (256 arrows)
+- Added: Item tooltips
+- Fix: Chicken bounding boxes
+- Tweak: Reduce fences bounding box + allow more flexible placement
+- Tweak: Allow torches to be placed on top of fences
+- Tweak: Allow fences to connect to solid blocks
+- Tweak: Stair Blocks can now be placed upside down and sideways
+- Tweak: Food does not heal instantly. 1 point per 4 ticks (Pork and Break stack size increased to 4)
+- Fix: Dark underside rendering on blocks whose bounding box doesn't reach the bottom of the block (e.g. upside-down stairs resting on a solid block)
+- Tweak: Slabs can now be placed on either the bottom or top half of a block
+- Tweak: Slabs do not merge down but you can still merge two slabs by placing them on top of each other.
+- Tweak: Replaced the fixed 1-in-4 chance for a world to permanently generate as snow-covered with a 40 day cycle (20 days snowy, 20 days clear) that applies to every world.
+- Fix: Player able to click through to top block door when pressed against it
+
+---
+
+### Baseline changes from [Alpha QoL v1.9.1](https://github.com/Anomalous55/Alpha-QoL#features)
 
 <details>
-<summary>Alpha QoL changes</summary>
+<summary>Alpha QoL Features</summary>
 
 ### Additions
 
@@ -73,20 +192,10 @@ alpha 1.1.2_01 client.
 
 </details>
 
-### Rekindled 1.0
 
-- Tweak: Increase max number of supported blocks to 256
-- Fix: Prevent player from placing items in furnace output slot
-- Added: Usable Quiver (256 arrows)
-- Added: Item tooltips
-- Fix: Chicken bounding boxes
-- Tweak: Reduce fences bounding box + allow more flexible placement
-- Tweak: Allow torches to be placed on top of fences
-- Tweak: Allow fences to connect to solid blocks
-- Tweak: Stair Blocks can now be placed upside down and sideways
-- Tweak: Food does not heal instantly. 1 point per 4 ticks (Pork and Break stack size increased to 4)
-- Fix: Dark underside rendering on blocks whose bounding box doesn't reach the bottom of the block (e.g. upside-down stairs resting on a solid block)
-- Tweak: Slabs can now be placed on either the bottom or top half of a block
-- Tweak: Slabs do not merge down but you can still merge two slabs by placing them on top of each other.
-- Tweak: Replaced the fixed 1-in-4 chance for a world to permanently generate as snow-covered with a 40 day cycle (20 days snowy, 20 days clear) that applies to every world.
-- Fix: Player able to click through to top block door when pressed against it
+
+<br><br><br>
+
+---
+
+\* Development is still done in a way to try and ensure MP is mostly respect i may at some point take the time to properly test to see if it's releaseable. 
