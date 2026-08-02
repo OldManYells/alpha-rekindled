@@ -1,6 +1,10 @@
 # Alpha Rekindled
 
-Alpha Rekindled is my personal SP (i don't forsee atm any MP release*) modded
+<p align="center">
+  <img src="images/logo.png" alt="Minecraft Rekindled">
+</p>
+
+Alpha Rekindled is my personal SP (i don't forsee atm any MP release\*) modded
 alpha 1.1.2_01 client.
 
 ## Features
@@ -83,9 +87,20 @@ Feature list from Alpha Rekindled and its bundled Alpha QoL baseline.
 
 ## Changelog
 
+### Rekindled 1.1.1
+
+- Fix: The `REKINDLED` wordmark receives its animated lava texture on first launch instead of initially appearing flat red.
+- Fix: Fresh world creation no longer crashes when initial spawn lighting exceeds the queue backpressure threshold.
+- Fix: Dying far from the world spawn no longer relocates the spawn or preloads empty placeholder chunks, preventing apparent terrain resets and mismatched chunks after respawning.
+- Fix: New worlds, loaded worlds, and respawns center the chunk provider before terrain preload, preventing invisible spawn chunks outside the initial cache window.
+- Fix: Structurally incomplete world metadata now falls back to `level.dat_old`; existing world directories refuse to generate a replacement seed when neither metadata file is valid.
+- Fix: Chunk saves are written and synced through per-chunk temporary files, retain the previous valid save, recover from valid temporary or backup copies, and refuse to regenerate over unreadable chunk data.
+- Tweak: New worlds begin in Spring while existing worlds retain their current seasonal phase.
+- Tweak: F3 now toggles the debug overlay persistently and shows the current `Season: Spring` or `Season: Winter`.
+- Tweak: Updated the in-game version string to `Alpha Rekindled v1.1.1`.
+
 ### Rekindled 1.1
 
-- Fix: Fresh world creation no longer crashes when initial spawn lighting exceeds the queue backpressure threshold.
 - Feat: Silk Touch (Hoes drop seeds when tilling, shovels drop flint when digging gravel, pickaxe drops the block, axe cuts all tree logs -- uses only 1 durability making it a viable option for tree farming/use of gold)
 - Tweak: Try to return items from crafting grids back to player inventory instead of dropping them on the floor when closed.
 - Feat: Item Entities now fall through leaf blocks
@@ -104,7 +119,6 @@ Feature list from Alpha Rekindled and its bundled Alpha QoL baseline.
 - Feat: Added mod Branding to title screen
 - Feat: Hold Shift and left mouse while sweeping across inventory slots to perform one normal Shift-click per newly hovered item, enabling for example, rapid chest transfers and armor equipping.
 - Feat: Shift+right-click a sign with an empty hand to edit.
-
 
 ### Rekindled 1.0
 
@@ -194,10 +208,13 @@ Feature list from Alpha Rekindled and its bundled Alpha QoL baseline.
 
 </details>
 
+## Disclaimer
 
+Minecraft Rekindled is a standalone mod and not in any way, shape or form affiliated with Mojang
+or the Minecraft brand.
 
 <br><br><br>
 
 ---
 
-\* Development is still done in a way to try and ensure MP is mostly respect i may at some point take the time to properly test to see if it's releaseable. 
+\* Development is still done in a way to try and ensure MP is mostly respect i may at some point take the time to properly test to see if it's releaseable.
