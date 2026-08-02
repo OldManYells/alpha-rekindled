@@ -76,6 +76,7 @@ Feature list from Alpha Rekindled and its bundled Alpha QoL baseline.
 - **Tweak:** Throttled background chunk updates.
 - **Fix:** Improved UI input responsiveness and fixed stuck movement keys.
 - **Fix:** Prevented world-data resets, session-lock failures, and recursive chunk-generation crashes.
+- **Fix:** Fresh spawn generation no longer recursively drains large lighting queues and overflows the Java stack.
 - **Fix:** Instantly broken blocks no longer trigger after leaving the pause menu.
 - **Tweak:** Replaced legacy math lookup tables with faster native calculations.
 - **Tweak:** Inventory, chest, armor, and sign actions retain Alpha's multiplayer synchronization.
@@ -84,6 +85,7 @@ Feature list from Alpha Rekindled and its bundled Alpha QoL baseline.
 
 ### Rekindled 1.1
 
+- Fix: Fresh world creation no longer crashes when initial spawn lighting exceeds the queue backpressure threshold.
 - Feat: Silk Touch (Hoes drop seeds when tilling, shovels drop flint when digging gravel, pickaxe drops the block, axe cuts all tree logs -- uses only 1 durability making it a viable option for tree farming/use of gold)
 - Tweak: Try to return items from crafting grids back to player inventory instead of dropping them on the floor when closed.
 - Feat: Item Entities now fall through leaf blocks
