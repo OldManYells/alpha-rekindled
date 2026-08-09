@@ -7,6 +7,11 @@
 Alpha Rekindled is my personal SP (i don't forsee atm any MP release\*) modded
 alpha 1.1.2_01 client.
 
+## Installation
+
+Use either the jar by creating a new a1.1.2_01 on Multimc/PrismLauncher and "Add to Minecraft" the jar. Or
+use the import option and use the instance zip in the release page of this repo
+
 ## Features
 
 Feature list from Alpha Rekindled and its bundled Alpha QoL baseline.
@@ -38,12 +43,16 @@ Feature list from Alpha Rekindled and its bundled Alpha QoL baseline.
 - **Fix:** Furnace output slots reject manually placed items.
 - **Feat:** Item tooltips show names, durability, damage, and quiver capacity.
 - **Feat:** Shift+right-click a sign with an empty hand to edit it.
+- **Fix:** Middle-clicking a targeted block (pick block) now also swaps it into your current hotbar slot when you have it in your inventory.
+- **Feat:** `Q` drops one item from the hovered inventory/container slot, matching the held-item behavior; `Ctrl+Q` drops the whole stack, either hovered or held.
 
 ### Building & World
 
+- **Tweak:** Increased world height to 256 (no changes to worldgen).
 - **Tweak:** Fences improved placement/rendering allowing, side placement, solid-block connections, and torch support.
 - **Tweak:** Stairs support all directions and upside-down placement.
 - **Fix:** Stair drops themselves and not cobblestone.
+- **Fix:** Dropped stair items in the world no longer render at double the size of other dropped blocks.
 - **Tweak:** Slabs support top/bottom placement and are still mergeable; double slabs drop both halves.
 - **Fix:** Pressure plates, bookshelves, furnaces, chests, and double chests also place (orietation) or drop correctly.
 - **Fix:** Doors no longer allow clicks through their upper half.
@@ -51,16 +60,21 @@ Feature list from Alpha Rekindled and its bundled Alpha QoL baseline.
 - **Fix:** Block interaction no longer accidentally places liquids.
 - **Fix:** Leaf decay works correctly.
 - **Feat:** Dropped items fall through leaves to the ground.
+- **Feat:** Fences, stairs, and bottom slabs accumulate a decorative snow cap during snowy weather (and the ground beneath them, when a real snow block can't fit); melts/vanishes with no drops, just like regular snow.
+- **Fix:** Top/double slabs and tree-leaf tops can now hold a real snow block, like other full blocks.
 - **Tweak:** Snow follows a 40-day cycle: 20 snowy days, then 20 clear days.
 - **Tweak:** Clay is 10% more common.
 - **Fix:** Ore distribution, cave seams, slime chunks, and mob spawning are no longer directionally biased (no more positive (x,z) quadrant bias).
 - **Fix:** Placing signs on cacti no longer crashes the game.
+- **Fix:** Source water block becomes flowing when removed from a pool deeper then 1 block [MC-916](https://bugs.mojang.com/browse/MC/issues/MC-916).
 - **Fix:** Removed Herobrine.
 
 ### Interface & HUD
 
 - **Feat:** Optional HUD coordinates and expanded F3 data: position, facing, seed, and day.
+- **Feat:** `F3+G` toggles chunk borders and `F3+B` toggles entity hitboxes with look-direction lines, matching modern Minecraft's debug overlays.
 - **Feat:** FOV, GUI scale, V-Sync, fullscreen, FPS limit, snow style, and version-overlay settings.
+- **Feat:** Optional "3D Items" video setting extrudes dropped item entities into a thin 3D block instead of a flat billboard sprite, matching how items already look when held.
 - **Feat:** `F1` toggles the HUD; `F2` takes screenshots.
 - **Feat:** Added a front-facing third-person camera through `F5` cycling.
 - **Tweak:** Singleplayer text chat is available.
@@ -72,6 +86,9 @@ Feature list from Alpha Rekindled and its bundled Alpha QoL baseline.
 - **Fix:** Blocks underside proper lighting, and item/mob shadows.
 - **Tweak:** Music plays more often.
 - **Fix:** Delayed footsteps (accumulated when crouching or going down stairs) no longer play all at once.
+- **Fix:** The death screen's score displays correctly instead of showing a broken color code.
+- **Feat:** The player inventory screen shows the score at the top, with correct white/yellow text instead of a faded double-drawn overlay.
+- **Feat:** Killing a mob awards score points: 5 for zombies, skeletons, creepers, and spiders, 1 for cows, pigs, sheep, and chickens, and 1/2/4 for small/medium/large slimes.
 
 ### Technical
 
@@ -86,6 +103,23 @@ Feature list from Alpha Rekindled and its bundled Alpha QoL baseline.
 - **Tweak:** Inventory, chest, armor, and sign actions retain Alpha's multiplayer synchronization.
 
 ## Changelog
+
+### Rekindled 1.2
+
+- Tweak: Increased world height to 256 (no changes to worldgen)
+- Fix: The death screen's score showed a literal `&e` instead of coloring the number yellow.
+- Added: A centered `Score: X` display at the top of the screen while the player inventory is open (not shown for chests, the crafting table, or the furnace). Score points based on b1.7.3 mob killing points.
+- Tweak: Updated the in-game version string to `Alpha Rekindled v1.2`.
+- Fix: Middle-clicking a targeted block (pick block) only worked if it was already in your hotbar; it now swaps the block in from your main inventory too.
+- Added: Optional "3D Items" video setting extrudes dropped item entities into a thin 3D block (front, back, and 16 edge segments sampling the icon's own pixel colors) instead of a flat sprite, reusing the same technique already used for held items.
+- Fix: Improved light system to handle edge cases related with top slabs, upside-down stairs and any adjancentt full block to prevent weird dark faces
+- Added: `F3+G` toggles chunk borders with subchunk highlights. `F3+B` toggles entity hitboxes.
+- Fix: Slab items in the inventory and hotbar randomly displayed as a top or bottom slab instead of always showing the bottom-slab look, since the icon reused whatever bounding-box orientation the shared slab block last had from rendering top/bottom slabs in the world.
+- Fix: Dropped stair items in the world rendered at roughly double the size of other dropped blocks; they're now excluded from the scale-up rule meant for thin/non-cube blocks like torches.
+- Improved: Expanded `Q` and `Ctrl+Q` to work on hover and on held. Backported from modern.
+- Feat: Fences, stairs, and bottom slabs can accumulate a decorative snow cap on their exposed top surfaces during snowy weather.
+- Fix: Top/double slabs(internally they were not considered full blocks) and the tops of tree leaves can now hold a real snow-layer block on top, like any other full block. Leaves snow accumulation was based on graphics types.
+- Fix: Source water block becomes flowing when removed from a pool deeper then 1 block [MC-916](https://bugs.mojang.com/browse/MC/issues/MC-916).
 
 ### Rekindled 1.1.1
 
