@@ -104,6 +104,14 @@ Feature list from Alpha Rekindled and its bundled Alpha QoL baseline.
 
 ## Changelog
 
+### Rekindled 1.2.1
+
+- Fix: Autosaving no longer causes a lag spike every 2 seconds. Saving used to force an immediate disk sync on every autosave and on every chunk evicted from the cache while walking around; it's now only forced when the world is actually being closed (quitting, switching worlds, or the dedicated server shutting down).
+- Fix: Dying far from spawn and respawning no longer causes a major freeze. Most of that stall came from the same forced-disk-sync behavior above, hitting all at once as the chunk cache jumps to the world spawn point.
+- Fix: Creating a fresh world could freeze and then crash out to an error screen. A chunk that failed to save or load because of a transient disk hiccup — now retries or falls back to a safe placeholder instead of ending the session.
+- Fix: A lighting-update code path had a misplaced brace that could skip queuing and draining pending light updates under certain conditions.
+- Tweak: Rekindled branding spacing
+
 ### Rekindled 1.2
 
 - Tweak: Increased world height to 256 (no changes to worldgen)
